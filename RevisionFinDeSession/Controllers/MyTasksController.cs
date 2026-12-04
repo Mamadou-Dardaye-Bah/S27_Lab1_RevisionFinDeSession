@@ -23,8 +23,11 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // GET: Taches/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+
+            ViewBag.SelectListProject = new SelectList(await _context.Projects.ToListAsync(), "Id", "Name");
+
             return View();
         }
 
@@ -41,6 +44,8 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.SelectListProject = new SelectList(await _context.Projects.ToListAsync(), "Id", "Name", tache.ProjectId);
             return View(tache);
         }
 
