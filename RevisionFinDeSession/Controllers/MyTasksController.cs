@@ -18,7 +18,7 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.ToListAsync();
+            var myTasks = await _context.MyTasks.Include(p => p.Project).ToListAsync();
             return View(myTasks);
         }
 
