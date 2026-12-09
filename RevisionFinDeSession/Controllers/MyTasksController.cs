@@ -49,15 +49,41 @@ namespace RevisionFinDeSession.Controllers
             return View(tache);
         }
 
-        private bool TacheExists(int id)
+        private bool TacheExists(int? id)
         {
             return _context.MyTasks.Any(e => e.Id == id);
         }
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
         
+        public async Task<IActionResult> Complete(int? id)
+        {
+            if(id == null)
+            {
+                return NotFound();
+            }
+            var task = await _context.MyTasks.FindAsync(id);
+            if (task == null)
+                return NotFound();
+            task.CompletionDate = DateTime.Now;
+            await _context.SaveChangesAsync();
+
+            return Json(task.CompletionDate);
+        }
+
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
         
-        
+        public async Task<IActionResult> Delete(int? id)
+        {
+            var task = await _context.MyTasks.FindAsync(id);
+            if (task != null)
+            {
+                _context.MyTasks.Remove(task);
+            }
+
+            await _context.SaveChangesAsync();
+
+            return Ok();
+        }
     }
 }

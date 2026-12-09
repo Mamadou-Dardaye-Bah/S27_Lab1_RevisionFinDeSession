@@ -10,7 +10,13 @@
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
 
+        let tr = $("tr")
 
+        
+        tr.even().css("background-color", "#D3D3D3")
+        tr.odd().css("background-color", "#E4E4E4")
+
+        
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
