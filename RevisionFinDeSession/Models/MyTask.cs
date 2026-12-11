@@ -8,10 +8,10 @@ namespace RevisionFinDeSession.Models
     {
         public int Id { get; set; }
 
-        [StringLength(64, MinimumLength = 4)]
+        [StringLength(64, MinimumLength = 4, ErrorMessage = "NameError")]
         public string Name { get; set; }
 
-        [StringLength(1024, MinimumLength = 10)]
+        [StringLength(1024, MinimumLength = 10, ErrorMessage = "DescError")]
         public string Comments { get; set; }
         public DateTime? CompletionDate { get; set; }
 

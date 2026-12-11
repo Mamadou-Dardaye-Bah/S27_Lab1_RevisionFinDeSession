@@ -41,13 +41,13 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Name)
+                @Locals["Name"]
             </th>
             <th>
                 @Locals["IsDone"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
-            <th>Nom projet</th>
+            <th>@Locals["Project"]</th>
             <th>Actions</th>
         </tr>
     </thead>

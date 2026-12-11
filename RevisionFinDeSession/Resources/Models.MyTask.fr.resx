@@ -129,4 +129,10 @@
   <data name="Project" xml:space="preserve">
     <value>Projet</value>
   </data>
+  <data name="DescError" xml:space="preserve">
+    <value>Le champs Commentaires est requis</value>
+  </data>
+  <data name="NameError" xml:space="preserve">
+    <value>Le nom doit contenir entre 4 et 64 charactères</value>
+  </data>
 </root>

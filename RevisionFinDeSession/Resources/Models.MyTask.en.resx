@@ -126,4 +126,13 @@
   <data name="Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="DescError" xml:space="preserve">
+    <value>Comment is required</value>
+  </data>
+  <data name="NameError" xml:space="preserve">
+    <value>The name should contain 4 to 64 characters</value>
+  </data>
 </root>
